@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高川宏 Simon Gao</title>
+<meta name="description" content="Simon Gao（高川宏）：在米兰做项目融资的银行人，学计算机出身，业余写代码、写文章、说快板。">
+<meta property="og:title" content="高川宏 Simon Gao">
+<meta property="og:description" content="A banker in Milan who never stopped writing code.">
+<meta property="og:url" content="https://345956798.xyz/">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%23a63d2a'/%3E%3Crect x='9' y='9' width='46' height='46' rx='3' fill='none' stroke='%23f6f3ee' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23f6f3ee' font-family='serif'%3E%E9%AB%98%3C/text%3E%3C/svg%3E">
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (!l) l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --paper: #fbf9f5;
+    --ink: #1d1b18;
+    --muted: #6d665d;
+    --line: #e3ddd3;
+    --accent: #a63d2a;
+    --accent-soft: #f1e2dc;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --paper: #1d1c19;
+      --ink: #ece7df;
+      --muted: #a29a8f;
+      --line: #33302b;
+      --accent: #e0775c;
+      --accent-soft: #3a2620;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.75 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="zh"] [lang="en"],
+  html[data-lang="en"] [lang="zh"] { display: none !important; }
+
+  a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 28px 0 0; }
+  .seal {
+    width: 40px; height: 40px; border-radius: 4px; background: var(--accent);
+    display: grid; place-items: center; position: relative;
+    color: var(--bg); font: 600 22px/1 var(--serif);
+  }
+  .seal::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--bg) 80%, transparent); border-radius: 2px; }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--paper); }
+  .lang button {
+    border: 0; background: none; color: var(--muted); cursor: pointer;
+    font: 500 13px/1 var(--sans); padding: 7px 12px; border-radius: 999px;
+  }
+  html[data-lang="zh"] .lang [data-set="zh"],
+  html[data-lang="en"] .lang [data-set="en"] { background: var(--ink); color: var(--bg); }
+
+  /* hero */
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+  .name { font: 600 clamp(44px, 9vw, 72px)/1.05 var(--serif); letter-spacing: .02em; margin: 0; }
+  html[data-lang="en"] .name { letter-spacing: -.01em; }
+  .alt { margin: 12px 0 0; font: 400 18px/1.4 var(--serif); color: var(--muted); letter-spacing: .04em; }
+  .lede { margin: 32px 0 0; font-size: 19px; line-height: 1.8; max-width: 34em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+  .meta li::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: 3px; }
+
+  /* sections */
+  section { display: grid; grid-template-columns: 150px 1fr; gap: 0 40px; padding: 48px 0; border-bottom: 1px solid var(--line); }
+  section > h2 {
+    margin: 4px 0 0; font: 600 13px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  html[data-lang="zh"] section > h2 { letter-spacing: .3em; font-size: 14px; }
+  section p { margin: 0 0 14px; }
+  section p:last-child { margin-bottom: 0; }
+  .note { color: var(--muted); font-size: 14px; }
+
+  /* works */
+  .works { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .work {
+    display: block; text-decoration: none; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 10px; padding: 18px 20px; transition: border-color .15s, transform .15s;
+  }
+  a.work:hover { border-color: var(--accent); color: inherit; transform: translateY(-1px); }
+  .work h3 { margin: 0; font: 600 18px/1.4 var(--serif); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .work p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+  .where { margin-top: 10px; font: 500 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--accent); }
+  .tag {
+    font: 500 11px/1 var(--sans); letter-spacing: .06em; padding: 4px 7px; border-radius: 4px;
+    background: var(--accent-soft); color: var(--accent); text-transform: uppercase;
+  }
+  .sub { margin: 30px 0 12px; font: 600 13px/1 var(--sans); color: var(--muted); letter-spacing: .08em; }
+  .small-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .small-works .work { padding: 14px 16px; }
+  .small-works h3 { font-size: 16px; }
+  .small-works p { font-size: 14px; }
+
+  /* writing */
+  .list { margin: 0; padding: 0; list-style: none; }
+  .list li { padding: 14px 0; border-top: 1px dashed var(--line); }
+  .list li:first-child { padding-top: 0; border-top: 0; }
+  .list strong { font: 600 17px/1.5 var(--serif); }
+  .soon { margin-left: 8px; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; vertical-align: 2px; white-space: nowrap; }
+  .list p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+  /* contact */
+  .contact { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .contact a {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 9px 16px; font-size: 15px;
+  }
+  .contact a:hover { border-color: var(--accent); }
+  .contact svg { width: 16px; height: 16px; fill: currentColor; }
+
+  footer { padding: 36px 0 56px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 52px 0 44px; }
+    .lede { font-size: 17px; }
+    section { grid-template-columns: 1fr; gap: 18px; padding: 40px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bar">
+    <div class="seal" aria-hidden="true">高</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="zh">中文</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1 class="name"><span lang="zh">高川宏</span><span lang="en">Simon Gao</span></h1>
+    <p class="alt"><span lang="zh">Simon Gao</span><span lang="en">高川宏</span></p>
+    <p class="lede">
+      <span lang="zh">在米兰做项目融资的银行人。学计算机出身，没进科技行业，代码却一直没放下；业余写文章，也说快板。</span>
+      <span lang="en">A banker in Milan working on project finance. I studied computer science, never joined the tech industry, and never stopped writing code. On the side I write essays and perform kuaiban, a Chinese rhythmic storytelling art.</span>
+    </p>
+    <ul class="meta">
+      <li><span lang="zh">常驻米兰</span><span lang="en">Based in Milan</span></li>
+      <li><span lang="zh">2013年入行</span><span lang="en">In banking since 2013</span></li>
+      <li><span lang="zh">计算机科学专业</span><span lang="en">Computer science graduate</span></li>
+    </ul>
+  </div>
+
+  <section id="work">
+    <h2><span lang="zh">职业</span><span lang="en">Career</span></h2>
+    <div>
+      <p lang="zh">现任中国建设银行米兰分行公司客户经理。主要做项目融资、结构化融资和银团贷款，也参与意大利出口信贷机构SACE和中国出口信用保险公司（中国信保）相关的业务；日常工作里，很大一部分是授信分析和申报。</p>
+      <p lang="en">Corporate Relationship Manager at China Construction Bank, Milan Branch. My work centres on project finance, structured finance and syndicated loans, including ECA-backed transactions with SACE and Sinosure, and a good deal of credit analysis along the way.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><span lang="zh">作品</span><span lang="en">Projects</span></h2>
+    <div>
+      <ul class="works">
+        <li>
+          <a class="work" href="https://teller-story.345956798.xyz" target="_blank" rel="noopener">
+            <h3><span lang="zh">三尺柜台：1998</span><span lang="en">Behind the Counter: 1998</span><span class="tag">Beta</span></h3>
+            <p lang="zh">银行柜员模拟游戏，背景是1998年的银行柜台：审核证件和单据，办理业务，日终轧账一分不能差。灵感来自《Papers, Please》。</p>
+            <p lang="en">A bank-teller simulation set behind a 1998 counter: check IDs and slips, process transactions, and balance the till to the cent at day's end. Inspired by Papers, Please.</p>
+            <div class="where">teller-story.345956798.xyz ↗</div>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="https://dond.345956798.xyz" target="_blank" rel="noopener">
+            <h3><span lang="zh">一掷千金 · 家庭电视版</span><span lang="en">Deal or No Deal · Living Room Edition</span></h3>
+            <p lang="zh">把电视节目《Deal or No Deal》搬进客厅：电视大屏当舞台，手机扫码当庄家控制台，箱子金额可以自定义，适合家庭聚会。</p>
+            <p lang="en">The TV game show, brought home: the big screen is the stage, a phone becomes the banker's console, and case values are fully customisable. Made for family gatherings.</p>
+            <div class="where">dond.345956798.xyz ↗</div>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="https://calendar.345956798.xyz" target="_blank" rel="noopener">
+            <h3><span lang="zh">日历拼图</span><span lang="en">Calendar Puzzle</span></h3>
+            <p lang="zh">8×7的日历拼图，用10块拼图盖住棋盘，只留出当天的月、日、星期。可以按日期求解，自己动手拼，也能批量算出全年每天有多少种解法。</p>
+            <p lang="en">An 8×7 calendar puzzle: cover the board with 10 pieces so only today's month, day and weekday stay visible. Solve any date, play by hand, or count the solutions for every day of the year.</p>
+            <div class="where">calendar.345956798.xyz ↗</div>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sub"><span lang="zh">GitHub上的小工具</span><span lang="en">Tools on GitHub</span></div>
+      <ul class="small-works">
+        <li>
+          <a class="work" href="https://github.com/gch0214/Blur-by-body-part" target="_blank" rel="noopener">
+            <h3>Blur-by-body-part</h3>
+            <p lang="zh">本地视频打码工具：识别人体骨架，按部位逐帧打码，带人工检查窗口。</p>
+            <p lang="en">Local video anonymiser that blurs chosen body parts frame by frame, with a manual review window.</p>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="https://github.com/gch0214/brent-wti-spread-monitor" target="_blank" rel="noopener">
+            <h3><span lang="zh">Brent−WTI价差监测</span><span lang="en">Brent−WTI Spread Monitor</span></h3>
+            <p lang="zh">盯住布伦特和WTI原油同月合约的价差，越界时弹窗响铃。</p>
+            <p lang="en">Watches the Brent–WTI spread on matching contracts and alerts when it crosses a threshold.</p>
+          </a>
+        </li>
+        <li>
+          <a class="work" href="https://github.com/gch0214/simple_mp4_to_mp3" target="_blank" rel="noopener">
+            <h3>MP4 → MP3</h3>
+            <p lang="zh">从视频里批量提取音轨，有图形界面和进度条。</p>
+            <p lang="en">Batch-extracts audio from videos, with a simple GUI and progress bars.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="writing">
+    <h2><span lang="zh">写作与旅行</span><span lang="en">Writing &amp; Travel</span></h2>
+    <ul class="list">
+      <li>
+        <strong><span lang="zh">《我的阳光灿烂的日子》</span><span lang="en">My Sunny Days</span></strong><span class="soon"><span lang="zh">即将上线</span><span lang="en">Soon</span></span>
+        <p lang="zh">从电影《阳光灿烂的日子》里那个叫米兰的姑娘，写到我在米兰的生活。</p>
+        <p lang="en">An essay that starts from Milan, the girl in Jiang Wen's film In the Heat of the Sun, and ends in the city of Milan, where I live.</p>
+      </li>
+      <li>
+        <strong><span lang="zh">《螺旋上的时间：波特洛公园游记》</span><span lang="en">Time on a Spiral: A Walk in Portello Park</span></strong><span class="soon"><span lang="zh">即将上线</span><span lang="en">Soon</span></span>
+        <p lang="zh">从米兰波特洛公园里的一座日晷说起。</p>
+        <p lang="en">A Milan walk that begins at a sundial in Portello Park.</p>
+      </li>
+      <li>
+        <strong>Water, Power and the Rediscovery of Humanity</strong><span class="soon"><span lang="zh">即将上线</span><span lang="en">Soon</span></span>
+        <p lang="zh">一份讲意大利城市的英文讲稿，从水与权力看米兰和佛罗伦萨，罗马篇在写。</p>
+        <p lang="en">A talk on Italian cities through water and power: Milan and Florence so far, Rome in progress.</p>
+      </li>
+      <li>
+        <strong><span lang="zh">一部时间旅行小说</span><span lang="en">A time-travel novel</span></strong>
+        <p lang="zh">时间可以倒带，你看到的历史都是改过之后的最终版本。读过的人说，它像一条衔尾蛇。</p>
+        <p lang="en">Time can be rewound, and the history you see is always the final, corrected version. Readers called it an ouroboros.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="stage">
+    <h2><span lang="zh">舞台</span><span lang="en">Stage</span></h2>
+    <div>
+      <p lang="zh">这些年上过不少次台，现在主要说快板，常演《同仁堂》和一些小段；《劫刑车》也说，就是嫌它太长。台下爱看话剧，北京人艺的《哗变》、开心麻花的《乌龙山伯爵》都看过，也专门跑到天津听过相声。</p>
+      <p lang="zh" class="note">上台前不吃饭，算是对舞台的一点敬意。</p>
+      <p lang="en">I've been on stage many times over the years; these days it's mostly kuaiban, rhythmic storytelling to the clack of bamboo clappers. Off stage I love live theatre, and I once travelled to Tianjin just to hear crosstalk.</p>
+      <p lang="en" class="note">I never eat before going on stage, out of respect for it.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><span lang="zh">联系</span><span lang="en">Contact</span></h2>
+    <ul class="contact">
+      <li><a id="mail" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.6 7l6.4 4.3L18.4 7H5.6Z"/></svg><span lang="zh">邮件</span><span lang="en">Email</span></a></li>
+      <li><a href="https://github.com/gch0214" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/%E5%B7%9D%E5%AE%8F-%E9%AB%98-170313336/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></svg>LinkedIn</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>© 2026 Simon Gao · Milano</span>
+    <span><a href="https://github.com/gch0214/homepage" target="_blank" rel="noopener"><span lang="zh">网站源码</span><span lang="en">Source</span></a></span>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = b.getAttribute('data-set');
+        root.setAttribute('data-lang', l);
+        root.lang = l === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('lang', l); } catch (e) {}
+      });
+    });
+    // Assemble the address at runtime so simple scrapers don't pick it up.
+    var m = document.getElementById('mail');
+    var addr = ['a345956798', 'gmail.com'].join('@');
+    m.href = 'mailto:' + addr;
+    m.title = addr;
+  })();
+</script>
+</body>
+</html>
