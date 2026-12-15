@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高川宏 Simon Gao</title>
-<meta name="description" content="Simon Gao（高川宏）：在米兰做项目融资的银行人，学计算机出身，业余写代码。">
+<meta name="description" content="高川宏 Simon Gao：生活和工作于意大利米兰，从事欧洲企业金融与跨境融资业务。">
 <meta property="og:title" content="高川宏 Simon Gao">
-<meta property="og:description" content="A banker in Milan who never stopped writing code.">
+<meta property="og:description" content="Simon Gao (高川宏): based in Milan, working in European corporate banking and cross-border financing.">
 <meta property="og:url" content="https://345956798.xyz/">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
@@ -82,7 +82,10 @@
   .name { font: 600 clamp(44px, 9vw, 72px)/1.05 var(--serif); letter-spacing: .02em; margin: 0; }
   html[data-lang="en"] .name { letter-spacing: -.01em; }
   .alt { margin: 12px 0 0; font: 400 18px/1.4 var(--serif); color: var(--muted); letter-spacing: .04em; }
-  .lede { margin: 32px 0 0; font-size: 19px; line-height: 1.8; max-width: 40em; text-wrap: pretty; }
+  .intro { margin: 32px 0 0; max-width: 40em; }
+  .intro p { margin: 0 0 14px; font-size: 17px; line-height: 1.85; text-wrap: pretty; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro .lede { font-size: 19px; line-height: 1.8; margin-bottom: 18px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
   .meta li::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: 3px; }
 
@@ -126,7 +129,8 @@
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
     .hero { padding: 52px 0 44px; }
-    .lede { font-size: 17px; }
+    .intro .lede { font-size: 17px; }
+    .intro p { font-size: 16px; }
     section { grid-template-columns: 1fr; gap: 18px; padding: 40px 0; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -146,10 +150,20 @@
   <div class="hero">
     <h1 class="name"><span lang="zh">高川宏</span><span lang="en">Simon Gao</span></h1>
     <p class="alt"><span lang="zh">Simon Gao</span><span lang="en">高川宏</span></p>
-    <p class="lede">
-      <span lang="zh">在米兰做项目融资的银行人。学计算机出身，没进科技行业，代码却一直没放下。</span>
-      <span lang="en">A banker in Milan working on project finance. I studied computer science, never joined the tech industry, and never stopped writing code.</span>
-    </p>
+    <div class="intro">
+      <div lang="zh">
+        <p class="lede">我叫高川宏 Simon Gao，目前生活和工作于意大利米兰，从事欧洲企业金融与跨境融资业务。</p>
+        <p>曾长期在中国从事商业银行公司金融工作，现将职业发展延伸至欧洲，在不同国家、市场与文化之间寻找连接。工作之余，我对经济、金融、商业、历史、社会与文化保持持续的兴趣，也喜欢观察不同国家的社会运行方式，以及文化差异如何影响人的思维与生活。</p>
+        <p>我相信，生活不应只有职业和收入，也不应局限于熟悉的环境。走过不同的地方，接触不同的人，理解不同的文化，是认识世界，也是重新认识自己的过程。</p>
+        <p>这个主页记录我的工作思考、阅读见闻、旅行体验，以及关于生活、社会和个人成长的一些观察。</p>
+      </div>
+      <div lang="en">
+        <p class="lede">I'm Simon Gao (高川宏). I live and work in Milan, Italy, in European corporate banking and cross-border financing.</p>
+        <p>After many years in corporate banking at a commercial bank in China, I have taken my career on to Europe, looking for connections between countries, markets and cultures. Outside work I keep a lasting interest in economics, finance, business, history, society and culture, and I like watching how different societies run, and how cultural differences shape the way people think and live.</p>
+        <p>I believe life should be about more than a career and an income, and should not stay within familiar surroundings. Going to different places, meeting different people and understanding different cultures is a way of knowing the world, and of coming to know oneself again.</p>
+        <p>This homepage collects my thoughts on work, notes on reading, travel experiences, and observations on life, society and personal growth.</p>
+      </div>
+    </div>
     <ul class="meta">
       <li><span lang="zh">常驻米兰</span><span lang="en">Based in Milan</span></li>
       <li><span lang="zh">2013年入行</span><span lang="en">In banking since 2013</span></li>
